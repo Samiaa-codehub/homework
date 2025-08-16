@@ -27,6 +27,7 @@ def get_user_bank_info(wrapper: RunContextWrapper[BankAccount]):
         f"💰 Balance        : PKR {acc.account_balance}\n"
         f"📂 Account Type   : {acc.account_type.capitalize()}\n"
         f"-----------------------------\n")
+
 personal_agent = Agent(
     name = "Agent",
     instructions="You are a helpful assistant, always call the tool to get user's information",
@@ -36,7 +37,6 @@ personal_agent = Agent(
 async def main():
     result = await Runner.run(
         personal_agent, 
-        # 'What is the user id', 
         'Please show me a complelet account details', 
         run_config=config,
         context = bank_account #Local context
